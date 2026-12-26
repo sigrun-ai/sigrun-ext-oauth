@@ -4,8 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.3] - 2026-11-08
+## [0.2.1] - 2026-12-26
 
+### Changed
+
+- pi-durable 1.12.0, pi-ai 1.12.0 and chord 1.12.0, with the declared peers moved to `~1.12.0` and the dev pins to `1.12.0` — the shape a 1.12.0 host requires, since its loader quarantines an extension whose declared peer excludes the running host and treats pi-durable as an EXACT host module.
+- The dev toolchain moves with the family: TypeScript 7.1.2 and vitest 5.1.2.
+
+## [0.1.3] - 2026-11-08
 - CI: grant actions: read to the release workflow (the release-test skip lookup). No code change.
 
 ## [0.1.2] - 2026-11-07
@@ -25,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.1.1] - 2026-10-27
 ### Changed
+
 - Re-released through CI trusted publishing; this version carries SLSA
   provenance. No functional change from 0.1.0.
 
