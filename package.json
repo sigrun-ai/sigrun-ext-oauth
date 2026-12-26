@@ -1,6 +1,6 @@
 {
 	"name": "@sigrun/oauth",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "OIDC and OAuth 2 login providers for sigrun",
 	"type": "module",
 	"engines": {
