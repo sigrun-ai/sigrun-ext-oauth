@@ -16,67 +16,95 @@
  * be rejected. This is the verified resolution of the Task 5 review's
  * variant/key-shape concern.
  */
-import { Type, type Static } from "typebox";
-declare const provider: Type.TObject<{
-    id: Type.TString;
-    kind: Type.TUnion<[Type.TLiteral<"oidc">, Type.TLiteral<"oauth2">]>;
-    label: Type.TString;
-    icon: Type.TOptional<Type.TString>;
-    clientId: Type.TString;
-    clientSecret: Type.TOptional<Type.TString>;
-    issuer: Type.TOptional<Type.TString>;
-    scopes: Type.TOptional<Type.TString>;
-    usernameClaim: Type.TOptional<Type.TString>;
-    groupsClaim: Type.TOptional<Type.TString>;
-    preset: Type.TOptional<Type.TUnion<[Type.TLiteral<"github">, Type.TLiteral<"discord">]>>;
-    authorizeUrl: Type.TOptional<Type.TString>;
-    tokenUrl: Type.TOptional<Type.TString>;
-    userinfoUrl: Type.TOptional<Type.TString>;
-    fields: Type.TOptional<Type.TObject<{
-        subject: Type.TString;
-        username: Type.TOptional<Type.TString>;
-        name: Type.TOptional<Type.TString>;
-        email: Type.TOptional<Type.TString>;
-        emailVerified: Type.TOptional<Type.TString>;
-        groups: Type.TOptional<Type.TString>;
-    }>>;
-    policy: Type.TOptional<Type.TObject<{
-        autoProvision: Type.TOptional<Type.TBoolean>;
-        allowedGroups: Type.TOptional<Type.TArray<Type.TString>>;
-        allowedDomains: Type.TOptional<Type.TArray<Type.TString>>;
-    }>>;
+import { type Static } from "@earendil-works/pi-schema";
+declare const provider: import("@earendil-works/pi-schema").Schema<{
+    id: string;
+    kind: "oauth2" | "oidc";
+    label: string;
+    icon?: string | undefined;
+    clientId: string;
+    clientSecret?: string | undefined;
+    issuer?: string | undefined;
+    scopes?: string | undefined;
+    usernameClaim?: string | undefined;
+    groupsClaim?: string | undefined;
+    preset?: "discord" | "github" | undefined;
+    authorizeUrl?: string | undefined;
+    tokenUrl?: string | undefined;
+    userinfoUrl?: string | undefined;
+    fields?: {
+        subject: string;
+        username?: string | undefined;
+        name?: string | undefined;
+        email?: string | undefined;
+        emailVerified?: string | undefined;
+        groups?: string | undefined;
+    } | undefined;
+    policy?: {
+        autoProvision?: boolean | undefined;
+        allowedGroups?: string[] | undefined;
+        allowedDomains?: string[] | undefined;
+    } | undefined;
 }>;
-export declare const OAUTH_SETTINGS_SCHEMA: Type.TObject<{
-    providers: Type.TArray<Type.TObject<{
-        id: Type.TString;
-        kind: Type.TUnion<[Type.TLiteral<"oidc">, Type.TLiteral<"oauth2">]>;
-        label: Type.TString;
-        icon: Type.TOptional<Type.TString>;
-        clientId: Type.TString;
-        clientSecret: Type.TOptional<Type.TString>;
-        issuer: Type.TOptional<Type.TString>;
-        scopes: Type.TOptional<Type.TString>;
-        usernameClaim: Type.TOptional<Type.TString>;
-        groupsClaim: Type.TOptional<Type.TString>;
-        preset: Type.TOptional<Type.TUnion<[Type.TLiteral<"github">, Type.TLiteral<"discord">]>>;
-        authorizeUrl: Type.TOptional<Type.TString>;
-        tokenUrl: Type.TOptional<Type.TString>;
-        userinfoUrl: Type.TOptional<Type.TString>;
-        fields: Type.TOptional<Type.TObject<{
-            subject: Type.TString;
-            username: Type.TOptional<Type.TString>;
-            name: Type.TOptional<Type.TString>;
-            email: Type.TOptional<Type.TString>;
-            emailVerified: Type.TOptional<Type.TString>;
-            groups: Type.TOptional<Type.TString>;
-        }>>;
-        policy: Type.TOptional<Type.TObject<{
-            autoProvision: Type.TOptional<Type.TBoolean>;
-            allowedGroups: Type.TOptional<Type.TArray<Type.TString>>;
-            allowedDomains: Type.TOptional<Type.TArray<Type.TString>>;
-        }>>;
-    }>>;
-}> & Readonly<Record<string, unknown>>;
+/**
+ * The host contract for an exported schema.
+ *
+ * `tsc --declaration` cannot name pi-schema's private `STATIC` brand on an
+ * exported const (TS4023), and annotating the const itself would erase the
+ * schema's `Static` type at every use. So the const keeps its inferred type and
+ * the emitted .d.ts names THIS alias instead.
+ */
+export type SettingsJsonSchema = Readonly<Record<string, unknown>>;
+/**
+ * The `x-sigrun-*` keywords are sigrun's own settings contract: the settings
+ * form reads them, and pi-schema's `Annotations` type names none of them.
+ * Merging them into that interface widens what every builder accepts, so the
+ * schema below reads exactly as its JSON does — no cast, and `Static<...>`
+ * keeps describing the settings object.
+ */
+declare module "@earendil-works/pi-schema" {
+    interface Annotations<T = unknown> {
+        "x-sigrun-apply"?: "live" | "restart";
+        "x-sigrun-summary"?: readonly string[];
+        "x-sigrun-key"?: string;
+        "x-sigrun-env"?: string;
+        "x-sigrun-overridable"?: boolean;
+        "x-sigrun-model"?: string;
+        "x-sigrun-inherit"?: boolean;
+        writeOnly?: boolean;
+    }
+}
+export declare const OAUTH_SETTINGS_SCHEMA: import("@earendil-works/pi-schema").Schema<{
+    providers: {
+        id: string;
+        kind: "oauth2" | "oidc";
+        label: string;
+        icon?: string | undefined;
+        clientId: string;
+        clientSecret?: string | undefined;
+        issuer?: string | undefined;
+        scopes?: string | undefined;
+        usernameClaim?: string | undefined;
+        groupsClaim?: string | undefined;
+        preset?: "discord" | "github" | undefined;
+        authorizeUrl?: string | undefined;
+        tokenUrl?: string | undefined;
+        userinfoUrl?: string | undefined;
+        fields?: {
+            subject: string;
+            username?: string | undefined;
+            name?: string | undefined;
+            email?: string | undefined;
+            emailVerified?: string | undefined;
+            groups?: string | undefined;
+        } | undefined;
+        policy?: {
+            autoProvision?: boolean | undefined;
+            allowedGroups?: string[] | undefined;
+            allowedDomains?: string[] | undefined;
+        } | undefined;
+    }[];
+}>;
 export type OauthSettingsFile = Static<typeof OAUTH_SETTINGS_SCHEMA>;
 export type ProviderEntry = Static<typeof provider>;
 export {};
